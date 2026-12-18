@@ -515,7 +515,9 @@ function back(fallback) {
   while (t === c) t = s.pop();
   navTo(t || fallback, s);
 }
-function setHash(h) { try { history.replaceState(history.state, '', '#' + h); } catch (e) {} }
+// 주소가 바뀔 때마다 숨은 노드를 하나 새로 넣음: Useberry 스니펫은 '노드 추가'가 있을 때만 주소 변화를 읽기 때문
+function navPing() { const el = document.getElementById('navping'); if (el) el.textContent = location.hash; }
+function setHash(h) { try { history.replaceState(history.state, '', '#' + h); } catch (e) {} navPing(); }
 
 // 뷰어: CSS 다단으로 화면 크기에 맞춰 자동 페이지 나눔
 const GAP = 54;
@@ -553,6 +555,7 @@ function route() {
   else if (h === 'shelf-romance') show('shelfd');
   else if (m) openViewer(+m[1], m[2] ? +m[2] : 0);
   else { show('lib'); setTab('recent'); }
+  navPing();
 }
 
 function tapEp(n) {
@@ -613,6 +616,7 @@ if (!location.hash) setHash('recent');
 route();
 }
 </script>
+<i id="navping" hidden aria-hidden="true"></i>
 <!-- Useberry 스니펫: Useberry에서 웹사이트를 'Snippet' 방식으로 가져올 때 받은 코드를 이 줄 바로 아래(</body> 직전)에 붙여넣으세요. -->
 <script type="text/javascript" src="https://api.useberry.com/integrations/liveUrl/scripts/useberryScript.js"></script>
 </body>
